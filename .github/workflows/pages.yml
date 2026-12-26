@@ -28,7 +28,10 @@ jobs:
         working-directory: frontend
       - run: npm run build -- --base=/viteweb/
         working-directory: frontend
-      - run: cp dist/index.html dist/404.html
+      - run: |
+          mkdir -p dist/recommendations
+          cp dist/index.html dist/recommendations/index.html
+          cp dist/index.html dist/404.html
         working-directory: frontend
       - uses: actions/configure-pages@v5
         with:
